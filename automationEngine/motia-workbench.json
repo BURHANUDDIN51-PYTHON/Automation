@@ -1,0 +1,29 @@
+[
+  {
+    "id": "hello-world-flow",
+    "config": {
+      "src/hello/process_greeting_step.py": {
+        "x": 463,
+        "y": 18
+      },
+      "src/hello/hello_api_step.py": {
+        "x": 0,
+        "y": 0,
+        "sourceHandlePosition": "right"
+      }
+    }
+  },
+  {
+    "id": "automation-flow",
+    "config": {
+      "src/automate_workflow/run_task_api_step.py": {
+        "x": -1938,
+        "y": -248
+      },
+      "src/automate_workflow/process_automation_step.py": {
+        "x": -1428,
+        "y": -213
+      }
+    }
+  }
+]
