@@ -156,6 +156,9 @@ async def handler(event: Dict[str, Any], context):
                 screenshot_blob=screenshot_blob,
                 prev_action_result= f"prev_result: {prev_action_result}"
             )
+            if decision==None: 
+                print("Exiting agent loop due to rate limit")
+                break
             
             context.logger.info(
                 "Agent Decision Made",

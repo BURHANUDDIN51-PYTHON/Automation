@@ -2,7 +2,7 @@ import os
 import typing
 import base64
 from enum import Enum
-from typing import Optional, List, Dict, Any
+from typing import Optional, List, Dict, Any, Union
 from google import genai
 from google.genai import types
 from pydantic import BaseModel, Field
@@ -75,7 +75,7 @@ class AgenticAI:
         screenshot_blob: Dict[str, str], 
         prev_action_result: str = None,
         
-    ) -> AgentAction:
+    ) -> Union[AgentAction,None]:
         """
         Analyzes the screenshot and history to decide the next browser action.
         
@@ -145,12 +145,7 @@ class AgenticAI:
         except Exception as e:
             # Fallback for API errors
             print(f"AgenticAI Error: {e}")
-            return AgentAction(
-                action=ActionType.WAIT,
-                confidence=0.0,
-                reason=f"Error generating action: {str(e)}",
-                ms=2000
-            )
+            return None
 
     def clear_history(self):
         """Resets the agent's memory for a new session."""
