@@ -145,7 +145,11 @@ class AgenticAI:
         except Exception as e:
             # Fallback for API errors
             print(f"AgenticAI Error: {e}")
-            return None
+            return {
+                "status": "error",
+                "message": "Failed to get next step from AgenticAI",
+                "details": str(e)
+            }
 
     def clear_history(self):
         """Resets the agent's memory for a new session."""
