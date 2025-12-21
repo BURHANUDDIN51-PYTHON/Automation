@@ -103,51 +103,41 @@ The agent can:
 
 ## 🏗 Architecture
 
-```
-┌─────────────────────────────────────────────────────────────┐
-│                        User Interface                        │
-│                    (API / CLI / Dashboard)                   │
-└──────────────────────┬──────────────────────────────────────┘
-                       │
-                       ▼
-┌─────────────────────────────────────────────────────────────┐
-│                      Motia Runtime                           │
-│  ┌─────────────┐  ┌──────────────┐  ┌──────────────┐       │
-│  │  API Step   │  │ Workflow Step│  │  Event Step  │       │
-│  │  (Receive   │  │ (Orchestrate)│  │  (Process)   │       │
-│  │   Tasks)    │  │              │  │              │       │
-│  └──────┬──────┘  └──────┬───────┘  └──────┬───────┘       │
-│         │                │                  │               │
-│         └────────────────┼──────────────────┘               │
-│                          │                                  │
-│                  ┌───────▼────────┐                         │
-│                  │  State Manager │                         │
-│                  │  (Task Queue,  │                         │
-│                  │   Session)     │                         │
-│                  └───────┬────────┘                         │
-└──────────────────────────┼──────────────────────────────────┘
-                           │
-                           ▼
-              ┌────────────────────────┐
-              │    AI Decision Engine   │
-              │   (Gemini Multimodal)  │
-              │                        │
-              │  • Vision Analysis     │
-              │  • Action Planning     │
-              │  • Context Understanding│
-              └────────┬───────────────┘
-                       │
-                       ▼
-              ┌────────────────────────┐
-              │   Browser Controller    │
-              │     (Playwright)       │
-              │                        │
-              │  • Navigate           │
-              │  • Click              │
-              │  • Type               │
-              │  • Extract            │
-              │  • Screenshot         │
-              └────────────────────────┘
+```mermaid
+graph TB
+    UI[User Interface<br/>API / CLI / Dashboard]
+    
+    subgraph Motia["Motia Runtime"]
+        API[API Step<br/>Receive Tasks]
+        WF[Workflow Step<br/>Orchestrate]
+        EVT[Event Step<br/>Process]
+        
+        API --> SM
+        WF --> SM
+        EVT --> SM
+        
+        SM[State Manager<br/>Task Queue, Session]
+    end
+    
+    subgraph AI["AI Decision Engine<br/>(Gemini Multimodal)"]
+        VA[• Vision Analysis<br/>• Action Planning<br/>• Context Understanding]
+    end
+    
+    subgraph BC["Browser Controller<br/>(Playwright)"]
+        Actions[• Navigate<br/>• Click<br/>• Type<br/>• Extract<br/>• Screenshot]
+    end
+    
+    UI --> API
+    UI --> WF
+    UI --> EVT
+    
+    SM --> VA
+    VA --> Actions
+    
+    style Motia fill:#e1d5f7,stroke:#7c3aed,stroke-width:2px,color:#000
+    style AI fill:#dbeafe,stroke:#3b82f6,stroke-width:2px,color:#000
+    style BC fill:#fef3c7,stroke:#f59e0b,stroke-width:2px,color:#000
+    style UI fill:#d1fae5,stroke:#10b981,stroke-width:2px,color:#000
 ```
 
 ### Flow Example: "Fill out a contact form"
