@@ -41,7 +41,6 @@ Unlike traditional automation tools that require extensive scripting, our CUA ca
 - 🧠 **Multimodal AI Brain**: Powered by Gemini's vision and language understanding
 - 🌐 **Autonomous Browser Control**: Uses Playwright for precise local browser automation
 - ⚡ **Unified Backend Runtime**: Built on Motia for seamless API, workflow, and state management
-- 🔄 **Model Agnostic Future**: Designed to work with any AI provider (OpenAI, Anthropic, local models)
 - 🚀 **Production Ready**: Built with scalability and observability in mind
 
 ---
@@ -155,7 +154,7 @@ The agent can:
 
 1. **API Step** receives the task via REST endpoint
 2. **Workflow Step** breaks down the task and manages execution
-3. **AI Brain** analyzes the current page state (screenshot + HTML)
+3. **AI Brain** analyzes the current page state (screenshot)
 4. **Browser Controller** executes actions (navigate, find fields, fill, submit)
 5. **State Manager** tracks progress and handles retries
 6. **Observability** provides real-time logs and traces through Motia Workbench
@@ -189,18 +188,6 @@ Motia was a **game-changer** for our development velocity and code quality. Here
 ✅ Auto-discovery and wiring
 ```
 
-### ⚡ Development Velocity
-
-| Aspect | Time Saved | Impact |
-|--------|-----------|--------|
-| **Backend Setup** | ~8 hours | No need to configure multiple frameworks |
-| **Queue Infrastructure** | ~4 hours | Built-in event handling |
-| **Observability** | ~6 hours | Workbench provides everything out of the box |
-| **API Development** | ~3 hours | Auto-routing and validation |
-| **State Management** | ~4 hours | Persistent state across Steps |
-| **Deployment** | ~5 hours | One command to production |
-
-**Total Time Saved: ~30 hours** in a 7-day hackathon!
 
 
 ### 🎨 Built-in Workbench
@@ -244,9 +231,9 @@ git clone https://github.com/BURHANUDDIN51-PYTHON/Automation.git
 cd Automation
 ```
 
-2. **Install Motia CLI**
+2. **Install Dependencies**
 ```bash
-npm install -g @motia/cli
+npm install
 ```
 
 3. **Install Python dependencies**
@@ -259,22 +246,13 @@ pip install -r requirements.txt
 playwright install
 ```
 
-5. **Configure environment variables**
-```bash
-cp .env.example .env
-# Add your Gemini API key and other configurations
-```
 
-6. **Initialize Motia project**
-```bash
-motia init
-```
 
 ### Running the Project
 
 1. **Start the development server**
 ```bash
-motia dev
+npm run dev
 ```
 
 2. **Access the Workbench**
@@ -282,13 +260,10 @@ Open `http://localhost:3000` to view the Motia Workbench with real-time observab
 
 3. **Execute a task**
 ```bash
-curl -X POST http://localhost:8080/tasks \
+curl -X POST http://localhost:3000/run-task \
   -H "Content-Type: application/json" \
   -d '{
-    "task": "Go to example.com and extract all headings",
-    "options": {
-      "headless": true
-    }
+    "prompt": "Go to example.com and extract all headings"
   }'
 ```
 
@@ -300,57 +275,14 @@ curl -X POST http://localhost:8080/tasks \
 
 #### Create Task
 ```bash
-POST /tasks
+POST /run-task
 Content-Type: application/json
 
 {
-  "task": "Navigate to GitHub and star the Motia repository",
-  "options": {
-    "headless": false,
-    "timeout": 30000
-  }
+  "prompt" : "<task to automate>"
 }
 ```
 
-#### Get Task Status
-```bash
-GET /tasks/:taskId
-```
-
-#### List Tasks
-```bash
-GET /tasks?status=completed&limit=10
-```
-
-### Example Tasks
-
-1. **Data Extraction**
-```json
-{
-  "task": "Extract all product prices from example-shop.com",
-  "options": {"format": "json"}
-}
-```
-
-2. **Form Automation**
-```json
-{
-  "task": "Fill out the contact form at company.com with my details",
-  "data": {
-    "name": "John Doe",
-    "email": "john@example.com",
-    "message": "Hello from the automation agent!"
-  }
-}
-```
-
-3. **Multi-Step Workflow**
-```json
-{
-  "task": "Search for 'automation tools' on Google and collect the top 5 results",
-  "options": {"screenshots": true}
-}
-```
 
 ---
 
@@ -366,7 +298,7 @@ GET /tasks?status=completed&limit=10
 
 ### 🚧 In Progress
 
-- [ ] **Local Model Support** (HuggingFace Transformers)
+- [ ] **Local Model Support** (Ollama)
   - Open-source alternatives to cloud models
   - Privacy-first execution
   - Reduced API costs
@@ -391,20 +323,6 @@ GET /tasks?status=completed&limit=10
 - [ ] Cross-platform support (Windows, macOS, Linux)
 - [ ] Virtual machine environments
 - [ ] Screen recording and playback
-
-#### Phase 4: Advanced Features (Q3 2025)
-- [ ] Visual regression testing
-- [ ] Scheduled automation jobs
-- [ ] Webhook integrations
-- [ ] Natural language query interface
-- [ ] Collaborative task sharing
-
-#### Phase 5: Enterprise Features (Q4 2025)
-- [ ] Multi-tenant support
-- [ ] Role-based access control
-- [ ] Audit logging
-- [ ] SLA monitoring
-- [ ] Custom model fine-tuning
 
 ---
 
